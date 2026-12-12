@@ -1,0 +1,10 @@
+const PF={K:'tproidr1',
+save(){try{localStorage.setItem(this.K,JSON.stringify({S:TE.S,fav:[...FAV]}))}catch(e){}},
+load(){try{const d=JSON.parse(localStorage.getItem(this.K));if(d){FAV=new Set(d.fav);return d.S}}catch(e){}return null},
+dep(v){v=+v;if(!(v>0))return;TE.S.bal+=v;TE.S.cash.push({t:Date.now(),a:v})},
+wd(v){v=+v;if(!(v>0))return'Jumlah tidak valid';if(v>TE.acc().fr||v>TE.S.bal)return'Free margin/saldo tidak cukup';TE.S.bal-=v;TE.S.cash.push({t:Date.now(),a:-v})},
+reset(v){TE.init();TE.S.bal=TE.S.start=v},
+stats(){const h=TE.S.hist,w=h.filter(x=>x.profit>0),l=h.filter(x=>x.profit<=0),s=a=>a.reduce((t,x)=>t+x.profit,0);return{n:h.length,wr:h.length?w.length/h.length*100:0,tp:s(w),tl:s(l),net:s(h)}},
+period(ms){const t=Date.now()-ms;return TE.S.hist.filter(x=>x.t>=t).reduce((s,x)=>s+x.profit,0)},
+level(){const n=TE.S.hist.length;return{lv:1+Math.floor(Math.sqrt(n)),ach:[[n>=1,'Trade Pertama'],[n>=10,'10 Trade'],[this.stats().net>0,'Profit Positif'],[TE.S.hist.some(x=>x.profit>1e6),'Profit > Rp1jt']].filter(a=>a[0]).map(a=>a[1])}},
+csv(){const r=['ID,Symbol,Type,Lots,Open,Close,Profit IDR,Opened,Closed,Reason',...TE.S.hist.map(x=>[x.id,x.sym,x.dir>0?'BUY':'SELL',x.lots,x.open,x.close,Math.round(x.profit),new Date(x.t0).toISOString(),new Date(x.t).toISOString(),x.why].join(','))],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='trading_history.csv';a.click()}};
