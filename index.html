@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang=id><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TRADING PRO IDR</title><link rel=stylesheet href=style.css></head><body>
+<div id=top></div><main>
+<section id=mkt><input id=q placeholder="Cari simbol..."><div id=cats class=grp></div><div id=list></div></section>
+<section id=chart hidden><div class=bar><b id=ctitle></b><select id=tf style=width:70px></select><button id=zi>＋</button><button id=zo>－</button><button id=xh>✛✕</button></div><div class=bar id=chips></div><canvas id=cv></canvas><div class=qb><button class="b sell" id=qs></button><input class=lot type=number step=.01 value=.01><button class="b buy" id=qb></button></div></section>
+<section id=trade hidden>
+<label>Simbol<select id=tsym></select></label>
+<label>Tipe order<select id=otype><option value=M>Market</option><option value=BL>Buy Limit</option><option value=SL>Sell Limit</option><option value=BS>Buy Stop</option><option value=SS>Sell Stop</option></select></label>
+<label>Lot<input class=lot type=number step=.01 value=.01></label>
+<label>Harga pending<input id=pp type=number step=any></label>
+<label>Stop Loss (harga)<input id=sl type=number step=any></label>
+<label>Take Profit (harga)<input id=tp type=number step=any></label>
+<label>Trailing Stop (point)<input id=tr type=number></label>
+<label>Leverage 1:<input id=lev type=number min=10 max=2000></label>
+<div class=row><button class="b sell" id=ts></button><button class="b buy" id=tb></button></div>
+<div id=info class=card></div>
+<div class=card><b>Kalkulator Risiko / Lot</b><label>Risiko % equity<input id=rk type=number value=1></label><label>Jarak SL (point)<input id=rs type=number value=200></label><div id=rout></div></div></section>
+<section id=pos hidden></section><section id=acc hidden></section></main>
+<nav><button data-t=mkt>Market</button><button data-t=chart>Chart</button><button data-t=trade>Trade</button><button data-t=pos>Posisi</button><button data-t=acc>Akun</button></nav><div id=toast></div>
+<script src=instruments.js></script><script src=indicators.js></script><script src=market-data.js></script><script src=chart.js></script><script src=trading-engine.js></script><script src=portfolio.js></script><script src=app.js></script></body></html>
