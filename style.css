@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;background:#0b0f17;color:#dfe5f0;font:14px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+#top{display:grid;grid-template-columns:repeat(4,1fr);background:#121a28;padding:6px;font-size:11px;text-align:center;border-bottom:1px solid #243049}#top b{display:block;font-size:13px}
+main{flex:1;min-height:0;position:relative}section{position:absolute;inset:0;overflow:auto;padding:8px}section[hidden],#chart[hidden]{display:none}
+#chart{display:flex;flex-direction:column;padding:0}#cv{flex:1;min-height:0;width:100%;touch-action:none}
+.bar{display:flex;gap:4px;padding:4px;overflow-x:auto;align-items:center}
+button{background:#1b2438;color:#dfe5f0;border:1px solid #2a3750;border-radius:6px;padding:7px 9px;font-size:12px;white-space:nowrap}.chip.on{background:#2a5bd7}
+.qb{display:flex;gap:6px;padding:6px;background:#121a28}.qb input{width:72px;text-align:center}
+.b{flex:1;font-weight:700;font-size:15px;padding:13px;color:#fff;border:0}.sell{background:#d33}.buy{background:#18a058}
+input,select{background:#121a28;color:#fff;border:1px solid #2a3750;border-radius:6px;padding:8px;width:100%}
+label{display:block;font-size:11px;color:#8a94a6;margin:6px 0}.card{background:#121a28;border-radius:8px;padding:8px;margin:6px 0;line-height:1.5}.row{display:flex;gap:6px}
+.up{color:#26a69a}.dn{color:#ef5350}.grp{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.cl{color:#666}
+.row2{display:grid;grid-template-columns:24px 1.3fr 1fr 1fr .8fr;gap:4px;align-items:center;padding:8px 2px;border-bottom:1px solid #1c2433;font-size:12px;text-align:right}.row2 div,.row2 .star{text-align:left}
+nav{display:flex;background:#121a28;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;border-radius:0;padding:14px 2px;background:none;color:#8a94a6}nav .on{color:#4aa3ff;border-top:2px solid #4aa3ff}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
